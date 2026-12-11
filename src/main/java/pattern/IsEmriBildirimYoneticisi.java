@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Паттерн Observer (Subject): хранит подписчиков и рассылает им уведомления
-public class IsEmriBildirimYonericisi {
+public class IsEmriBildirimYoneticisi {
     private static final List<DurumObserver> observers = new ArrayList<>();
     private static final List<String> bildirimGecmisi = new ArrayList<>();
 
