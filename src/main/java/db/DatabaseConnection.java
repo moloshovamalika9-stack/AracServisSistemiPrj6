@@ -12,7 +12,7 @@ public class DatabaseConnection {
     private final String USER = "postgres";
     private final String PASSWORD = "parol";
 
-    // Приватный конструктор, чтобы нельзя было сделать new DatabaseConnection() извне
+
     private DatabaseConnection() {
         try {
             connection = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -22,7 +22,6 @@ public class DatabaseConnection {
         }
     }
 
-    // Единственная точка доступа к объекту
     public static DatabaseConnection getInstance() {
         try {
             if (instance == null || instance.getConnection() == null || instance.getConnection().isClosed()) {

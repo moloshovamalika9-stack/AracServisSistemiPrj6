@@ -1,6 +1,5 @@
 package pattern;
 
-// Паттерн State: управляет жизненным циклом заказ-наряда (İş Emri)
 public class IsEmriDurumYonetimi {
     private IsEmriState mevcutDurum;
 
@@ -20,7 +19,6 @@ public class IsEmriDurumYonetimi {
         return mevcutDurum.getDurumAdi();
     }
 
-    // Преобразует строку из БД в конкретный объект состояния
     public static IsEmriState durumNesnesiGetir(String durumAdi) {
         if (durumAdi == null) return new BekliyorState();
         switch (durumAdi) {
@@ -41,7 +39,6 @@ public class IsEmriDurumYonetimi {
         }
     }
 
-    // --- Конкретные классы состояний ---
 
     static class BekliyorState implements IsEmriState {
         public String getDurumAdi() {

@@ -107,7 +107,6 @@ public class PersonelFrame extends JFrame implements DurumObserver {
         controls.add(btnUcretHesapla);
         p.add(controls, BorderLayout.SOUTH);
 
-        // Работа паттерна State: переход на следующий этап
         btnIlerlet.addActionListener(e -> {
             int row = table.getSelectedRow();
             if (row == -1) return;
@@ -126,7 +125,6 @@ public class PersonelFrame extends JFrame implements DurumObserver {
             }
         });
 
-        // Работа паттерна State: отмена
         btnIptal.addActionListener(e -> {
             int row = table.getSelectedRow();
             if (row == -1) return;
@@ -145,7 +143,6 @@ public class PersonelFrame extends JFrame implements DurumObserver {
             }
         });
 
-        // Работа паттерна Strategy: расчет цены
         btnUcretHesapla.addActionListener(e -> {
             int row = table.getSelectedRow();
             if (row == -1) return;

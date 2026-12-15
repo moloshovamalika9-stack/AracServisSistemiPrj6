@@ -2,7 +2,6 @@ package pattern;
 
 import model.IsEmri;
 
-// Паттерн Builder: пошаговое создание сложного объекта IsEmri
 public class IsEmriBuilder {
     private int id = 0;
     private int randevuId;

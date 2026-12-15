@@ -5,7 +5,6 @@ public class Randevu extends ServisKaydi {
     private int aracId;
     private int servisTuruId;
     private String tarih;
-    // Дополнительные поля для удобного отображения в таблицах
     private String plaka;
     private String servisAdi;
     private String musteriAdSoyad;

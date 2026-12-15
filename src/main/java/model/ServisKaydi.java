@@ -1,6 +1,5 @@
 package model;
 
-// 2-й Abstract Class: общий предок для Randevu и IsEmri
 public abstract class ServisKaydi {
     protected int id;
     protected String aciklama;
@@ -12,7 +11,6 @@ public abstract class ServisKaydi {
         this.durum = durum;
     }
 
-    // Абстрактный метод для вывода краткой сводки
     public abstract String getOzetBilgi();
 
     public int getId() {

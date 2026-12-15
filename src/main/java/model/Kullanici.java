@@ -19,15 +19,12 @@ public abstract class Kullanici {
         this.rol = rol;
     }
 
-    // Общий метод для всех наследников
     public String getTamAd() {
         return ad + " " + soyad;
     }
 
-    // Абстрактный метод, который каждый наследник реализует по-своему
     public abstract String getYetkiBilgisi();
 
-    // Геттеры и сеттеры
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getAd() { return ad; }

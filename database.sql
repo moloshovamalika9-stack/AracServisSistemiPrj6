@@ -1,4 +1,3 @@
--- 1. Таблица пользователей (Müşteri, Personel, Yönetici)
 CREATE TABLE kullanicilar
 (
     id      SERIAL PRIMARY KEY,
@@ -10,7 +9,6 @@ CREATE TABLE kullanicilar
     rol     VARCHAR(20)         NOT NULL
 );
 
--- 2. Таблица автомобилей клиентов
 CREATE TABLE araclar
 (
     id         SERIAL PRIMARY KEY,
@@ -22,7 +20,6 @@ CREATE TABLE araclar
     kilometre  INT                NOT NULL
 );
 
--- 3. Таблица видов услуг
 CREATE TABLE servis_turleri
 (
     id            SERIAL PRIMARY KEY,
@@ -30,7 +27,6 @@ CREATE TABLE servis_turleri
     tahmini_ucret DOUBLE PRECISION NOT NULL
 );
 
--- 4. Таблица записей на сервис (Randevular)
 CREATE TABLE randevular
 (
     id             SERIAL PRIMARY KEY,
@@ -42,7 +38,6 @@ CREATE TABLE randevular
     durum          VARCHAR(30) DEFAULT 'BEKLIYOR'
 );
 
--- 5. Таблица заказ-нарядов (İş Emirleri)
 CREATE TABLE is_emirleri
 (
     id                 SERIAL PRIMARY KEY,
@@ -53,13 +48,11 @@ CREATE TABLE is_emirleri
     durum              VARCHAR(40)      DEFAULT 'Bekliyor'
 );
 
--- Тестовые пользователи (пароль у всех: 1234)
 INSERT INTO kullanicilar (ad, soyad, email, telefon, sifre, rol)
 VALUES ('Ahmet', 'Yılmaz', 'admin@mail.com', '05551112233', '1234', 'YONETICI'),
        ('Mehmet', 'Demir', 'personel@mail.com', '05552223344', '1234', 'PERSONEL'),
        ('Ayşe', 'Kaya', 'musteri@mail.com', '05553334455', '1234', 'MUSTERI');
 
--- Тестовые виды услуг
 INSERT INTO servis_turleri (ad, tahmini_ucret)
 VALUES ('Periyodik Bakım', 2500.0),
        ('Yağ ve Filtre Değişimi', 1200.0),

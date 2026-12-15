@@ -1,60 +1,67 @@
 # PRJ-6: Araç Servis ve Bakım Yönetim Sistemi
 
-**Kırklareli Üniversitesi - Mühendislik Fakültesi - Yazılım Mühendisliği Bölümü**  
-**Ders:** Yazılım Mimarisi ve Tasarımı (Dönem Projesi)
+**Ders:** Yazılım Mimarisi ve Tasarımı (3. Sınıf Dönem Projesi)  
+**Üniversite:** Kırklareli Üniversitesi - Yazılım Mühendisliği
 
 ---
 
-## 1. Proje Amacı ve Kapsamı
-Bu proje, müşterilerin araçlarını sisteme kaydedip servis randevusu oluşturabildiği; servis personelinin müşteri, araç, randevu ve iş emri süreçlerini yönetebildiği; yöneticilerin ise personel ve servis türlerini yapılandırabildiği masaüstü tabanlı bir **Araç Servis ve Bakım Yönetim Sistemi** uygulamasıdır.
+## 1. Proje Hakkında
+Bu projede araç servislerinin randevu ve bakım süreçlerini takip edebileceği masaüstü bir uygulama geliştirdik. Müşteriler sisteme araçlarını ekleyip servis randevusu alabiliyor, servis personeli gelen randevuları onaylayıp iş emri açabiliyor, yönetici ise personel ve servis türlerini yönetebiliyor.
 
-## 2. Kullanılan Teknolojiler ve Mimari
-* **Programlama Dili:** Java (JDK 17+)
-* **Kullanıcı Arayüzü (GUI):** Java Swing
+## 2. Kullandığımız Teknolojiler ve Paket Yapısı
+* **Dil:** Java (JDK 17)
+* **Arayüz:** Java Swing
 * **Veritabanı:** PostgreSQL (JDBC)
-* **Bağımlılık Yönetimi:** Apache Maven
-* **Mimari Yaklaşım:** Katmanlı Mimari (`model`, `db`, `dao`, `pattern`, `ui`)
+* **Proje Yapısı:** Maven
 
-## 3. Kullanıcı Rolleri ve Yetkiler
-1. **Müşteri (`MUSTERI`):** Sisteme kayıt olma, giriş yapma, profil güncelleme, araç ekleme/listeleme, servis randevusu alma, bekleyen randevuları iptal etme, iş emri durumlarını ve bakım geçmişini takip etme.
-2. **Servis Personeli (`PERSONEL`):** Müşteri ve araç arama, randevuları onaylama/iptal etme, randevular için iş emri oluşturma, iş emri aşamalarını ilerletme ve tarife stratejisine göre ücret hesaplama.
-3. **Yönetici (`YONETICI`):** Servis personeli ekleme/listeleme, servis türleri ve tahmini ücretleri tanımlama, genel sistem özetini görüntüleme.
 
-## 4. Kullanılan Tasarım Desenleri (Design Patterns)
-Projede toplam **6 farklı tasarım deseni** amacına uygun olarak uygulanmıştır:
+Kodların karışmaması için projeyi 5 temel pakete ayırdık:
+* `db`: Veritabanı bağlantı sınıfı (`DatabaseConnection`)
+* `model`: Kullanıcı, araç, randevu ve iş emri sınıfları
+* `pattern`: Projede kullandığımız tasarım desenleri
+* `dao`: SQL sorguları ve veritabanı işlemleri (`ServisDAO`)
+* `ui`: Kullanıcı arayüzü ekranları (Swing formları)
 
-1. **Singleton (`db.DatabaseConnection`):** Veritabanı bağlantısının uygulama boyunca tek bir örnek (instance) üzerinden yönetilmesini sağlar. Gereksiz bağlantı maliyetini önler.
-2. **Factory (`pattern.KullaniciFactory`):** Giriş ve listeleme işlemlerinde kullanıcı rolüne (`MUSTERI`, `PERSONEL`, `YONETICI`) göre uygun alt sınıf nesnesinin (`Musteri`, `ServisPersoneli`, `Yonetici`) oluşturulmasını kapsüller.
-3. **State (`pattern.IsEmriState`, `pattern.IsEmriDurumYonetimi`):** İş emrinin yaşam döngüsünü (`Bekliyor` -> `İşleme Alındı` -> `Bakım/Onarım Devam Ediyor` -> `Tamamlandı` -> `Teslim Edildi` / `İptal Edildi`) yönetir. Hatalı veya sırasız durum geçişlerini (örneğin teslim edilmiş iş emrinin iptal edilmesini) engeller.
-4. **Observer (`pattern.DurumObserver`, `pattern.IsEmriBildirimYoneticisi`):** İş emri durumu güncellendiğinde abone olan arayüz bileşenlerini (`MusteriFrame`, `PersonelFrame`) otomatik olarak bilgilendirir.
-5. **Strategy (`pattern.UcretHesaplamaStrategy`):** İş emri ücretinin farklı tarifelere (`StandartUcret`, `IndirimliUcret`, `GarantiUcret`) göre dinamik olarak hesaplanmasını sağlar.
-6. **Builder (`pattern.IsEmriBuilder`):** Çok parametreli `IsEmri` nesnelerinin adım adım, okunabilir ve güvenli bir şekilde oluşturulmasını sağlar.
+## 3. Kullanıcı Rolleri
+* **Müşteri (`MUSTERI`):** Kayıt olma, giriş yapma, profil güncelleme, araç ekleme, randevu oluşturma/iptal etme ve kendi iş emirlerinin durumunu görme.
+* **Servis Personeli (`PERSONEL`):** Müşteri ve araç arama, randevuları onaylama veya iptal etme, iş emri oluşturma, bakım aşamalarını ilerletme ve ücret hesaplama.
+* **Yönetici (`YONETICI`):** Yeni servis personeli ekleme, servis türlerini ve ücretlerini belirleme, sistemdeki toplam sayıları görme.
 
-## 5. Abstract Class Yapısı
-* **`model.Kullanici`:** Tüm kullanıcı rollerinin ortak özelliklerini (`id`, `ad`, `soyad`, `email`, `telefon`, `sifre`, `rol`) ve `getYetkiBilgisi()` soyut metodunu tanımlar. Alt sınıfları: `Musteri`, `ServisPersoneli`, `Yonetici`.
-* **`model.ServisKaydi`:** Randevu ve iş emri kayıtlarının ortak özelliklerini (`id`, `aciklama`, `durum`) ve `getOzetBilgi()` soyut metodunu tanımlar. Alt sınıfları: `Randevu`, `IsEmri`.
+## 4. Abstract Class Kullanımı
+Kod tekrarını azaltmak için 2 adet abstract class oluşturduk:
+1. **`Kullanici` (`model.Kullanici`):** `Musteri`, `ServisPersoneli` ve `Yonetici` sınıflarının ortak bilgilerini (`ad`, `soyad`, `email`, `rol`) tutar. `getYetkiBilgisi()` metodunu her rol kendi yetkisine göre override eder.
+2. **`ServisKaydi` (`model.ServisKaydi`):** `Randevu` ve `IsEmri` sınıflarının ortak alanlarını (`id`, `aciklama`, `durum`) birleştirir ve `getOzetBilgi()` metodunu tanımlar.
+
+## 5. Kullandığımız Tasarım Desenleri (Design Patterns)
+Projede toplam 6 tane tasarım deseni kullandık:
+
+1. **Singleton (`DatabaseConnection`):** Veritabanı bağlantısının her seferinde yeniden açılmaması ve tek bir bağlantı üzerinden çalışması için kullandık.
+2. **Factory (`KullaniciFactory`):** Kullanıcı giriş yaptığında veritabanından gelen `rol` bilgisine göre `Musteri`, `ServisPersoneli` veya `Yonetici` nesnesini otomatik oluşturmak için kullandık.
+3. **State (`IsEmriState`, `IsEmriDurumYonetimi`):** İş emrinin durum geçişlerini (`Bekliyor` -> `İşleme Alındı` -> `Bakım/Onarım Devam Ediyor` -> `Tamamlandı` -> `Teslim Edildi` / `İptal Edildi`) kontrol etmek için kullandık. Örneğin tamamlanmış veya teslim edilmiş bir iş emrinin yanlışlıkla iptal edilmesini engelliyor.
+4. **Observer (`DurumObserver`, `IsEmriBildirimYoneticisi`):** Personel iş emrinin durumunu güncellediğinde müşteri ve personel ekranlarının otomatik olarak güncellenip bilgi vermesi için kullandık.
+5. **Strategy (`UcretHesaplamaStrategy`):** İş emri ücretini hesaplarken standart tarife, %15 sadık müşteri indirimi veya garanti (ücretsiz) seçeneklerini kolayca uygulayabilmek için kullandık.
+6. **Builder (`IsEmriBuilder`):** Birden fazla alanı olan `IsEmri` nesnesini adım adım ve daha okunaklı oluşturmak için kullandık.
 
 ## 6. UML Diyagramları
 
-### 6.1. Use-Case Diagram
+### Use-Case Diyagramı
 ```mermaid
 flowchart LR
     M((Müşteri))
     P((Servis Personeli))
     Y((Yönetici))
 
-    subgraph Sistem [Araç Servis ve Bakım Yönetim Sistemi]
+    subgraph Sistem [Araç Servis Sistemi]
         UC1([Kayıt Ol / Giriş Yap])
         UC2([Profil Güncelle])
         UC3([Araç Ekle / Listele])
-        UC4([Randevu Oluştur / İptal Et])
-        UC5([İş Emri ve Geçmiş Görüntüle])
+        UC4([Randevu Al / İptal Et])
+        UC5([İş Emri Durumu Gör])
         UC6([Müşteri ve Araç Ara])
         UC7([Randevu Onayla / İptal Et])
-        UC8([İş Emri Oluştur ve Durum Güncelle])
-        UC9([Ücret Hesapla])
-        UC10([Personel Ekle / Listele])
-        UC11([Servis Türü Tanımla])
+        UC8([İş Emri Yönet ve Ücret Hesapla])
+        UC9([Personel Ekle])
+        UC10([Servis Türü Ekle])
     end
 
     M --> UC1
@@ -67,22 +74,21 @@ flowchart LR
     P --> UC6
     P --> UC7
     P --> UC8
-    P --> UC9
 
     Y --> UC1
+    Y --> UC9
     Y --> UC10
-    Y --> UC11
 ```
 
-### 6.2. ER Diagram
+### ER Diyagramı
 ```mermaid
 erDiagram
-    KULLANICILAR ||--o{ ARACLAR : "sahip olur"
+    KULLANICILAR ||--o{ ARACLAR : "sahiptir"
     KULLANICILAR ||--o{ RANDEVULAR : "oluşturur"
-    ARACLAR ||--o{ RANDEVULAR : "için alınır"
-    SERVIS_TURULERI ||--o{ RANDEVULAR : "kapsar"
-    RANDEVULAR ||--o| IS_EMIRLERI : "dönüşür"
-    KULLANICILAR ||--o{ IS_EMIRLERI : "atanır (personel)"
+    ARACLAR ||--o{ RANDEVULAR : "için"
+    SERVIS_TURLERI ||--o{ RANDEVULAR : "seçilir"
+    RANDEVULAR ||--o| IS_EMIRLERI : "iş emrine dönüşür"
+    KULLANICILAR ||--o{ IS_EMIRLERI : "ilgilenir"
 
     KULLANICILAR {
         int id PK
@@ -102,7 +108,7 @@ erDiagram
         int yil
         int kilometre
     }
-    SERVIS_TURULERI {
+    SERVIS_TURLERI {
         int id PK
         string ad
         double tahmini_ucret
@@ -126,7 +132,7 @@ erDiagram
     }
 ```
 
-### 6.3. Class Diagram (Abstract Classes & Patterns)
+### Class Diyagramı
 ```mermaid
 classDiagram
     class Kullanici {
@@ -177,7 +183,7 @@ classDiagram
     class KullaniciFactory {
         +createKullanici(...) Kullanici
     }
-    KullaniciFactory ..> Kullanici : creates
+    KullaniciFactory ..> Kullanici
 
     class IsEmriDurumYonetimi {
         -IsEmriState mevcutDurum
@@ -193,7 +199,7 @@ classDiagram
     IsEmriDurumYonetimi o-- IsEmriState
 ```
 
-### 6.4. Sequence Diagram (Randevu Onaylama ve İş Emri Oluşturma Akışı)
+### Sequence Diyagramı (Randevu Onaylama ve İş Emri Süreci)
 ```mermaid
 sequenceDiagram
     actor Personel
@@ -203,7 +209,7 @@ sequenceDiagram
     participant DatabaseConnection
     participant IsEmriBildirimYoneticisi
 
-    Personel->>PersonelFrame: Randevuyu Onayla butonuna tıklar
+    Personel->>PersonelFrame: Randevuyu Onayla butonuna basar
     PersonelFrame->>ServisDAO: randevuDurumGuncelle(id, "ONAYLANDI")
     ServisDAO->>DatabaseConnection: getInstance().getConnection()
     DatabaseConnection-->>ServisDAO: Connection
@@ -211,23 +217,22 @@ sequenceDiagram
     IsEmriBuilder-->>PersonelFrame: IsEmri nesnesi
     PersonelFrame->>ServisDAO: isEmriOlustur(yeniIsEmri)
     ServisDAO-->>PersonelFrame: true
-    Personel->>PersonelFrame: Sonraki Aşamaya Geçir (State) tıklar
+    Personel->>PersonelFrame: Sonraki Aşamaya Geçir (State) basar
     PersonelFrame->>ServisDAO: isEmriGuncelle(id, plaka, yeniDurum, ucret)
     ServisDAO->>IsEmriBildirimYoneticisi: durumDegistiBildir(id, plaka, yeniDurum)
     IsEmriBildirimYoneticisi-->>PersonelFrame: guncelle() (Observer bildirimi)
 ```
 
-## 7. Kurulum ve Çalıştırma
-1. PostgreSQL üzerinde `arac_servis_db` adında bir veritabanı oluşturun ve `database.sql` dosyasındaki sorguları çalıştırın.
-2. `src/main/java/db/DatabaseConnection.java` dosyasındaki `PASSWORD` alanını kendi PostgreSQL şifrenize göre güncelleyin.
-3. Projeyi IntelliJ IDEA üzerinden Maven projesi olarak açın ve bağımlılıkların yüklenmesini bekleyin.
-4. `src/main/java/Main.java` dosyasını çalıştırın.
+## 7. Nasıl Çalıştırılır?
+1. PostgreSQL'de `arac_servis_db` adında boş bir veritabanı oluşturun ve `database.sql` dosyasını çalıştırın.
+2. `db/DatabaseConnection.java` içindeki `PASSWORD` kısmına kendi PostgreSQL şifrenizi yazın.
+3. Projeyi IntelliJ IDEA ile açıp Maven bağımlılıklarını yükleyin ve `Main.java` dosyasını çalıştırın.
 
-### Test Kullanıcıları (Şifre: `1234`)
+**Hazır Test Hesapları (Şifre hepsinde `1234`):**
 * **Yönetici:** `admin@mail.com`
 * **Personel:** `personel@mail.com`
 * **Müşteri:** `musteri@mail.com`
 
-## 8. Ekip Üyeleri
-* **Üye 1:** Malika Moloshova - [https://github.com/moloshovamalika9-stack](https://github.com/moloshovamalika9-stack)
-* **Üye 2:** Ad Soyad - [GitHub Profil Linki](https://github.com)
+## 8. Proje Ekibi
+* **Üye 1:** Malika Moloshova - [Github](https://github.com/moloshovamalika9-stack)
+* **Üye 2:** Samatov Melis 

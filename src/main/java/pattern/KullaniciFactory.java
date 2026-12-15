@@ -1,6 +1,5 @@
 package pattern;
 import model.*;
-// Паттерн Factory: создает нужный тип пользователя в зависимости от роли
 public class KullaniciFactory {
     public static Kullanici createKullanici(int id, String ad, String soyad, String email, String telefon, String sifre, String rol) {
         if (rol == null) {
