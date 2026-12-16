@@ -10,7 +10,7 @@ public class DatabaseConnection {
 
     private final String URL = "jdbc:postgresql://localhost:5432/arac_servis_db";
     private final String USER = "postgres";
-    private final String PASSWORD = "admin06";
+    private final String PASSWORD = "parol";
 
 
     private DatabaseConnection() {
