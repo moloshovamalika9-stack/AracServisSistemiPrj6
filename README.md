@@ -235,4 +235,4 @@ sequenceDiagram
 
 ## 8. Proje Ekibi
 * **Üye 1:** Malika Moloshova - [Github](https://github.com/moloshovamalika9-stack)
-* **Üye 2:** Samatov Melis 
+* **Üye 2:** Samatov Melis -[Github](https://github.com/mel1ssamatov444-tech)

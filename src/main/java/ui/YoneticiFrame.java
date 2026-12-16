@@ -12,6 +12,7 @@ public class YoneticiFrame extends JFrame {
 
     public YoneticiFrame(Kullanici yonetici) {
         setTitle("Yönetici Paneli - " + yonetici.getTamAd());
+        setIconImage(new ImageIcon(getClass().getResource("/img.png")).getImage());
         setSize(800, 480);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);

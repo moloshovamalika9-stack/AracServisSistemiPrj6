@@ -11,10 +11,10 @@ public class LoginFrame extends JFrame {
 
     public LoginFrame() {
         setTitle("Araç Servis ve Bakım Yönetim Sistemi - Giriş");
+        setIconImage(new ImageIcon(getClass().getResource("/img.png")).getImage());
         setSize(420, 320);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Giriş Yap", createLoginPanel());
         tabs.addTab("Müşteri Kayıt", createRegisterPanel());

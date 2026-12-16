@@ -19,6 +19,7 @@ public class MusteriFrame extends JFrame implements DurumObserver {
         IsEmriBildirimYoneticisi.aboneEkle(this); // Подписываемся на уведомления (Observer)
 
         setTitle("Müşteri Paneli - " + musteri.getTamAd());
+        setIconImage(new ImageIcon(getClass().getResource("/img.png")).getImage());
         setSize(850, 520);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);

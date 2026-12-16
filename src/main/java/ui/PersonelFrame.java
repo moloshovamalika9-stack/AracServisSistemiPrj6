@@ -18,6 +18,7 @@ public class PersonelFrame extends JFrame implements DurumObserver {
         IsEmriBildirimYoneticisi.aboneEkle(this);
 
         setTitle("Servis Personeli Paneli - " + personel.getTamAd());
+        setIconImage(new ImageIcon(getClass().getResource("/img.png")).getImage());
         setSize(950, 560);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
