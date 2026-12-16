@@ -29,8 +29,8 @@ Kodların karışmaması için projeyi 5 temel pakete ayırdık:
 
 ## 4. Abstract Class Kullanımı
 Kod tekrarını azaltmak için 2 adet abstract class oluşturduk:
-1. **`Kullanici` (`model.Kullanici`):** `Musteri`, `ServisPersoneli` ve `Yonetici` sınıflarının ortak bilgilerini (`ad`, `soyad`, `email`, `rol`) tutar. `getYetkiBilgisi()` metodunu her rol kendi yetkisine göre override eder.
-2. **`ServisKaydi` (`model.ServisKaydi`):** `Randevu` ve `IsEmri` sınıflarının ortak alanlarını (`id`, `aciklama`, `durum`) birleştirir ve `getOzetBilgi()` metodunu tanımlar.
+1. **`Kullanici` (`model.kullanici.Kullanici`):** `Musteri`, `ServisPersoneli` ve `Yonetici` sınıflarının ortak bilgilerini (`ad`, `soyad`, `email`, `rol`) tutar. `getYetkiBilgisi()` metodunu her rol kendi yetkisine göre override eder.
+2. **`ServisKaydi` (`model.servis.ServisKaydi`):** `Randevu` ve `IsEmri` sınıflarının ortak alanlarını (`id`, `aciklama`, `durum`) birleştirir ve `getOzetBilgi()` metodunu tanımlar.
 
 ## 5. Kullandığımız Tasarım Desenleri (Design Patterns)
 Projede toplam 6 tane tasarım deseni kullandık:

@@ -1,6 +1,6 @@
-package pattern;
+package pattern.builder;
 
-import model.IsEmri;
+import model.servis.IsEmri;
 
 public class IsEmriBuilder {
     private int id = 0;

@@ -1,5 +1,9 @@
-package pattern;
-import model.*;
+package pattern.factory;
+import model.kullanici.Kullanici;
+import model.kullanici.Musteri;
+import model.kullanici.ServisPersoneli;
+import model.kullanici.Yonetici;
+
 public class KullaniciFactory {
     public static Kullanici createKullanici(int id, String ad, String soyad, String email, String telefon, String sifre, String rol) {
         if (rol == null) {

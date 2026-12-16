@@ -1,8 +1,13 @@
 package dao;
 
 import db.DatabaseConnection;
-import model.*;
-import pattern.*;
+import model.kullanici.Kullanici;
+import model.servis.Arac;
+import model.servis.IsEmri;
+import model.servis.Randevu;
+import pattern.builder.IsEmriBuilder;
+import pattern.factory.KullaniciFactory;
+import pattern.observer.IsEmriBildirimYoneticisi;
 
 import java.sql.*;
 import java.util.ArrayList;

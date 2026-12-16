@@ -1,7 +1,7 @@
 package ui;
 
 import dao.ServisDAO;
-import model.Kullanici;
+import model.kullanici.Kullanici;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,6 +19,7 @@ public class LoginFrame extends JFrame {
         tabs.addTab("Giriş Yap", createLoginPanel());
         tabs.addTab("Müşteri Kayıt", createRegisterPanel());
         add(tabs);
+
     }
 
     private JPanel createLoginPanel() {

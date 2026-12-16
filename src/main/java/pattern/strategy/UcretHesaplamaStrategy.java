@@ -1,4 +1,4 @@
-package pattern;
+package pattern.strategy;
 
 public interface UcretHesaplamaStrategy {
     double hesapla(double tabanUcret);

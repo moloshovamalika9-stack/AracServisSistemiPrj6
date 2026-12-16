@@ -1,4 +1,4 @@
-package model;
+package model.servis;
 
 public abstract class ServisKaydi {
     protected int id;

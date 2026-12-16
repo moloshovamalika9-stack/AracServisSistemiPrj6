@@ -1,4 +1,4 @@
-package model;
+package model.servis;
 
 public class Arac {
     private int id;

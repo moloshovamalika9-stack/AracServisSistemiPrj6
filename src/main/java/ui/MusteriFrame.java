@@ -1,8 +1,13 @@
 package ui;
 
 import dao.ServisDAO;
-import model.*;
-import pattern.*;
+import model.kullanici.Kullanici;
+import model.servis.Arac;
+import model.servis.IsEmri;
+import model.servis.Randevu;
+import pattern.observer.DurumObserver;
+import pattern.observer.IsEmriBildirimYoneticisi;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;

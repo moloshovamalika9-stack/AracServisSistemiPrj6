@@ -1,4 +1,4 @@
-package pattern;
+package pattern.state;
 
 public interface IsEmriState {
     String getDurumAdi();

@@ -1,4 +1,4 @@
-package pattern;
+package pattern.state;
 
 public class IsEmriDurumYonetimi {
     private IsEmriState mevcutDurum;

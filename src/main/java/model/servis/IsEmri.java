@@ -1,4 +1,4 @@
-package model;
+package model.servis;
 
 public class IsEmri extends ServisKaydi {
     private int randevuId;

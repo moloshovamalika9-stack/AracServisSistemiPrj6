@@ -1,6 +1,6 @@
-package model;
+package model.kullanici;
 
-public class ServisPersoneli extends Kullanici{
+public class ServisPersoneli extends Kullanici {
     public ServisPersoneli(int id, String ad, String soyad, String email, String telefon, String sifre) {
         super(id, ad, soyad, email, telefon, sifre, "PERSONEL");
     }

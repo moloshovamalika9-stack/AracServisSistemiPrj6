@@ -1,7 +1,7 @@
 package ui;
 
 import dao.ServisDAO;
-import model.Kullanici;
+import model.kullanici.Kullanici;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;

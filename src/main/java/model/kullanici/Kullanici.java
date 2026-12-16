@@ -1,4 +1,4 @@
-package model;
+package model.kullanici;
 
 public abstract class Kullanici {
     protected int id;
