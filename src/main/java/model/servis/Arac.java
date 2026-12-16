@@ -46,4 +46,9 @@ public class Arac {
     public int getKilometre() {
         return kilometre;
     }
+    @Override
+    public String toString() {
+        return plaka + " - " + marka + " " + model + " (" + yil + ")";
+    }
+
 }
